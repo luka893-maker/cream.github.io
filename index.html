@@ -4,145 +4,199 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Recettes d’automne healthy, vegan, gourmandes et prêtes en 10 minutes.">
-  <title>Cream — Recettes d’automne</title>
+  <title>Cream — Café & Recettes d’automne</title>
   <style>
     :root {
-      --cream: #f7f1e7;
-      --orange: #dc6b3b;
-      --brown: #3d2b24;
-      --sage: #72866a;
-      --white: #fffdf8;
+      --wood: #24140f;
+      --wood-light: #3d271d;
+      --cream: #f5edda;
+      --paper: #fffaf0;
+      --red: #8d3428;
+      --gold: #c49a5a;
+      --sage: #526052;
+      --ink: #30241d;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Inter, Arial, sans-serif;
-      color: var(--brown);
-      background: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(30, 17, 12, 0.84), rgba(30, 17, 12, 0.84)),
+        repeating-linear-gradient(90deg, #372319 0 38px, #2a1912 38px 42px, #463025 42px 80px);
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.18;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255, 215, 150, 0.35) 0 1px, transparent 2px),
+        radial-gradient(circle at 70% 60%, rgba(255, 215, 150, 0.25) 0 1px, transparent 2px);
+      background-size: 11px 11px, 17px 17px;
+      pointer-events: none;
     }
 
     header {
-      min-height: 72px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      min-height: 78px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 5vw;
-      background: rgba(247, 241, 231, 0.94);
-      border-bottom: 1px solid rgba(61, 43, 36, 0.08);
+      color: var(--cream);
+      background: rgba(36, 20, 15, 0.96);
+      border-bottom: 1px solid rgba(196, 154, 90, 0.48);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
     }
 
     .logo {
-      font-family: Georgia, serif;
-      font-size: 1.8rem;
+      font-size: 2rem;
       font-weight: 700;
       text-decoration: none;
-      color: var(--brown);
+      color: var(--cream);
+      letter-spacing: 0.03em;
     }
 
-    nav { display: flex; gap: 1.5rem; }
-    nav a { color: var(--brown); text-decoration: none; }
-    nav a:hover { color: var(--orange); }
+    nav { display: flex; gap: 1.6rem; }
+    nav a {
+      color: var(--cream);
+      text-decoration: none;
+      font-style: italic;
+    }
+    nav a:hover { color: var(--gold); }
 
     .hero {
-      min-height: calc(100vh - 72px);
+      min-height: calc(100vh - 78px);
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
       gap: 4vw;
-      padding: 7vw 5vw;
+      padding: 6vw 5vw;
+      color: var(--cream);
     }
 
     .eyebrow {
-      color: var(--orange);
+      display: inline-block;
+      color: var(--gold);
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
     }
 
     h1 {
-      max-width: 780px;
-      margin: 0.6rem 0 1.2rem;
-      font-family: Georgia, serif;
-      font-size: clamp(3.3rem, 7vw, 7rem);
-      line-height: 0.94;
-      letter-spacing: -0.05em;
+      max-width: 760px;
+      margin: 0.7rem 0 1.2rem;
+      font-size: clamp(3.4rem, 7vw, 7.2rem);
+      line-height: 0.93;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
     }
 
     .hero p {
       max-width: 560px;
-      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-      line-height: 1.7;
+      font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+      line-height: 1.72;
+      color: #eadbc2;
     }
 
     .button {
       display: inline-block;
       margin-top: 1.2rem;
-      padding: 0.95rem 1.35rem;
-      border: 0;
-      border-radius: 999px;
-      background: var(--orange);
+      padding: 0.95rem 1.5rem;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      background: var(--red);
       color: white;
-      font: inherit;
+      font-family: Arial, sans-serif;
       font-weight: 700;
       text-decoration: none;
-      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
 
-    .button:hover { background: #bd542b; }
+    .button:hover { background: #a73e2e; }
 
     .hero-art {
       position: relative;
       min-height: 580px;
-      border-radius: 48% 48% 12% 12%;
+      border: 12px solid #3a251b;
+      border-radius: 2px;
       background:
-        radial-gradient(circle at 35% 35%, #f1c568 0 12%, transparent 13%),
-        radial-gradient(circle at 65% 42%, #a66343 0 17%, transparent 18%),
-        radial-gradient(circle at 47% 72%, #e8a35c 0 26%, transparent 27%),
-        var(--sage);
-      box-shadow: 0 30px 70px rgba(61, 43, 36, 0.16);
+        linear-gradient(rgba(45, 28, 20, 0.08), rgba(45, 28, 20, 0.28)),
+        radial-gradient(ellipse at 50% 64%, #bc7552 0 10%, transparent 10.5%),
+        radial-gradient(ellipse at 50% 55%, #d5b58d 0 23%, transparent 23.5%),
+        linear-gradient(135deg, #738065 0 46%, #8a6748 46% 52%, #4d5d48 52%);
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.38),
+        inset 0 0 0 2px rgba(196, 154, 90, 0.25);
       overflow: hidden;
     }
 
-    .hero-art::before,
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      width: 58%;
+      height: 58%;
+      left: 21%;
+      bottom: 8%;
+      border: 18px solid #d8c6a5;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #d8aa72 0 5%, #7d3e2b 5.5% 8%, transparent 8.5%),
+        radial-gradient(circle at 50% 50%, #dcae71 0 38%, #b96e43 38.5% 46%, #f1dfba 46.5% 49%, #9b5a3e 49.5% 53%, #efe1c5 53.5%);
+      box-shadow: 0 18px 25px rgba(31, 18, 12, 0.32);
+    }
+
     .hero-art::after {
       content: "";
       position: absolute;
-      width: 140px;
-      height: 220px;
-      border-radius: 100% 0 100% 0;
-      background: rgba(247, 241, 231, 0.72);
-      transform: rotate(-24deg);
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 49.7%, rgba(245, 237, 218, 0.1) 50%, transparent 50.3%),
+        linear-gradient(rgba(245, 237, 218, 0.06) 49.7%, rgba(245, 237, 218, 0.12) 50%, rgba(245, 237, 218, 0.06) 50.3%);
+      pointer-events: none;
     }
-
-    .hero-art::before { left: 8%; bottom: -35px; }
-    .hero-art::after { right: 4%; top: 30px; transform: rotate(42deg); }
 
     .tag {
       position: absolute;
       right: 24px;
       bottom: 24px;
-      z-index: 2;
+      z-index: 3;
       max-width: 190px;
       padding: 1rem 1.2rem;
-      border-radius: 16px;
-      background: var(--white);
-      box-shadow: 0 12px 30px rgba(61, 43, 36, 0.14);
-      font-family: Georgia, serif;
-      font-size: 1.1rem;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 12px 30px rgba(61, 43, 36, 0.22);
+      font-size: 1.05rem;
+      text-align: center;
     }
 
     .recipes-section {
+      margin: 0 3vw;
       padding: 5rem 5vw 6rem;
-      background: var(--white);
-      scroll-margin-top: 1rem;
+      background:
+        linear-gradient(rgba(255, 250, 240, 0.96), rgba(255, 250, 240, 0.96)),
+        repeating-linear-gradient(45deg, #e1cda9 0 2px, transparent 2px 8px);
+      border-top: 5px solid var(--red);
+      border-bottom: 5px solid var(--red);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      scroll-margin-top: 78px;
     }
 
     .section-heading { max-width: 720px; margin: 0 auto 2rem; text-align: center; }
     .section-heading h2, .about h2 {
       margin: 0.5rem 0;
-      font-family: Georgia, serif;
       font-size: clamp(2.4rem, 5vw, 4rem);
     }
     .section-heading p { line-height: 1.65; }
@@ -157,18 +211,18 @@
 
     .tab {
       padding: 0.7rem 1.1rem;
-      border: 1px solid rgba(61, 43, 36, 0.2);
-      border-radius: 999px;
-      color: var(--brown);
-      background: transparent;
+      border: 1px solid #9b8062;
+      border-radius: 2px;
+      color: var(--ink);
+      background: var(--paper);
       font: inherit;
       cursor: pointer;
     }
 
     .tab[aria-selected="true"], .tab:hover {
-      border-color: var(--brown);
-      color: var(--white);
-      background: var(--brown);
+      border-color: var(--red);
+      color: white;
+      background: var(--red);
     }
 
     .recipe-grid {
@@ -184,22 +238,25 @@
       flex-direction: column;
       min-height: 250px;
       padding: 1.5rem;
-      border: 1px solid rgba(61, 43, 36, 0.1);
-      border-radius: 20px;
-      background: var(--cream);
+      border: 1px solid #d6c29f;
+      border-radius: 2px;
+      background:
+        linear-gradient(rgba(245, 237, 218, 0.92), rgba(245, 237, 218, 0.92)),
+        repeating-linear-gradient(0deg, #fff 0 3px, #f2ead8 3px 4px);
+      box-shadow: 0 9px 22px rgba(70, 48, 32, 0.08);
     }
 
     .recipe-emoji { font-size: 2.4rem; }
-    .recipe-card h3 { margin: 0.75rem 0 0.4rem; font-family: Georgia, serif; font-size: 1.5rem; }
+    .recipe-card h3 { margin: 0.75rem 0 0.4rem; font-size: 1.5rem; }
     .recipe-card p { margin: 0; line-height: 1.55; }
-    .recipe-meta { margin-top: auto; padding-top: 1rem; color: #66544a; font-size: 0.92rem; }
+    .recipe-meta { margin-top: auto; padding-top: 1rem; color: #705d4d; font-size: 0.92rem; }
 
     .recipe-card button {
       align-self: flex-start;
       margin-top: 1rem;
       padding: 0;
       border: 0;
-      color: var(--orange);
+      color: var(--red);
       background: none;
       font: inherit;
       font-weight: 700;
@@ -211,33 +268,47 @@
       max-width: 900px;
       margin: 2rem auto 0;
       padding: clamp(1.3rem, 4vw, 2.5rem);
-      border-radius: 24px;
-      background: var(--cream);
-      box-shadow: 0 16px 45px rgba(61, 43, 36, 0.08);
+      border: 1px solid #c3a875;
+      border-radius: 2px;
+      background: var(--paper);
+      box-shadow: 0 16px 45px rgba(61, 43, 36, 0.12);
     }
 
     .recipe-detail[hidden] { display: none; }
     .detail-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
-    .recipe-detail h3 { margin: 0.4rem 0 0.6rem; font: 700 clamp(1.8rem, 4vw, 2.6rem) Georgia, serif; }
+    .recipe-detail h3 { margin: 0.4rem 0 0.6rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
     .close-detail {
       flex: 0 0 auto;
       padding: 0.55rem 0.8rem;
-      border: 1px solid rgba(61, 43, 36, 0.25);
-      border-radius: 999px;
-      color: var(--brown);
-      background: transparent;
+      border: 1px solid #b79b70;
+      border-radius: 2px;
+      color: var(--ink);
+      background: var(--paper);
       font: inherit;
       cursor: pointer;
     }
 
     .detail-columns { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2rem; margin-top: 1.5rem; }
-    .detail-columns h4 { margin: 0 0 0.7rem; font-family: Georgia, serif; font-size: 1.25rem; }
+    .detail-columns h4 { margin: 0 0 0.7rem; font-size: 1.25rem; }
     .detail-columns li { margin-bottom: 0.65rem; line-height: 1.5; }
     .detail-columns ul, .detail-columns ol { padding-left: 1.3rem; }
 
-    .about { padding: 4rem 5vw; text-align: center; scroll-margin-top: 1rem; }
-    .about p { max-width: 650px; margin: 0 auto; line-height: 1.7; }
-    footer { padding: 1.5rem 5vw; text-align: center; color: #66544a; }
+    .about {
+      margin: 0 3vw;
+      padding: 4rem 5vw;
+      color: var(--cream);
+      text-align: center;
+      background: rgba(36, 20, 15, 0.94);
+      border-top: 1px solid rgba(196, 154, 90, 0.4);
+      scroll-margin-top: 78px;
+    }
+    .about p { max-width: 650px; margin: 0 auto; line-height: 1.7; color: #dfd0b5; }
+    footer {
+      padding: 1.5rem 5vw;
+      text-align: center;
+      color: var(--gold);
+      font-style: italic;
+    }
 
     @media (max-width: 800px) {
       header { min-height: 64px; }
@@ -245,13 +316,14 @@
       .hero { min-height: auto; grid-template-columns: 1fr; padding: 3rem 6vw; }
       .hero-art { min-height: 420px; }
       .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .recipes-section, .about { margin-inline: 0; }
     }
 
     @media (max-width: 560px) {
       header { padding: 0 5vw; }
       .logo { font-size: 1.5rem; }
       nav { gap: 0.65rem; font-size: 0.82rem; }
-      .hero-art { min-height: 330px; }
+      .hero-art { min-height: 330px; border-width: 7px; }
       .recipes-section { padding: 3.5rem 5vw; }
       .recipe-grid, .detail-columns { grid-template-columns: 1fr; }
     }
@@ -275,7 +347,7 @@
         <a class="button" href="#recettes">Découvrir les recettes →</a>
       </div>
 
-      <div class="hero-art" role="img" aria-label="Illustration de légumes d’automne">
+      <div class="hero-art" role="img" aria-label="Plat d’automne sur une table de restaurant">
         <div class="tag">10 minutes<br>0 culpabilité</div>
       </div>
     </section>
@@ -329,61 +401,43 @@
   <script>
     const recipes = [
       {
-        id: "toast-potimarron",
-        title: "Tartines de potimarron rôti",
-        emoji: "🍞",
-        description: "Du potimarron fondant, du pain croustillant et une touche de crème végétale.",
-        time: "10 min",
+        id: "toast-potimarron", title: "Tartines de potimarron rôti", emoji: "🍞",
+        description: "Du potimarron fondant, du pain croustillant et une touche de crème végétale.", time: "10 min",
         tags: ["vegan", "express", "gourmand"],
         ingredients: ["2 tranches de pain de campagne", "200 g de potimarron déjà cuit", "2 c. à soupe de yaourt végétal", "1 c. à café d’huile d’olive", "Quelques graines et du sel"],
         steps: ["Fais griller les tranches de pain jusqu’à ce qu’elles soient dorées.", "Écrase le potimarron cuit à la fourchette avec l’huile d’olive et une pincée de sel.", "Étale le yaourt végétal sur les tartines, puis ajoute le potimarron.", "Parsème de graines et sers sans attendre."]
       },
       {
-        id: "salade-lentilles",
-        title: "Salade tiède de lentilles",
-        emoji: "🥗",
-        description: "Une assiette nourrissante avec des lentilles, de la pomme et une vinaigrette moutardée.",
-        time: "10 min",
+        id: "salade-lentilles", title: "Salade tiède de lentilles", emoji: "🥗",
+        description: "Une assiette nourrissante avec des lentilles, de la pomme et une vinaigrette moutardée.", time: "10 min",
         tags: ["vegan", "express"],
         ingredients: ["250 g de lentilles déjà cuites", "1 pomme", "Une poignée de noix", "1 c. à soupe de moutarde", "2 c. à soupe d’huile d’olive", "1 c. à soupe de vinaigre"],
         steps: ["Rince et égoutte les lentilles, puis réchauffe-les doucement dans une casserole.", "Coupe la pomme en petits dés et concasse les noix.", "Mélange la moutarde, l’huile et le vinaigre pour préparer la vinaigrette.", "Verse les lentilles tièdes dans un saladier, ajoute la pomme et les noix, puis assaisonne."]
       },
       {
-        id: "creme-choco",
-        title: "Crème chocolat express",
-        emoji: "🍫",
-        description: "Une petite crème dessert intense et veloutée, parfaite pour finir sur une note douce.",
-        time: "10 min",
+        id: "creme-choco", title: "Crème chocolat express", emoji: "🍫",
+        description: "Une petite crème dessert intense et veloutée, parfaite pour finir sur une note douce.", time: "10 min",
         tags: ["vegan", "express", "gourmand"],
         ingredients: ["200 g de chocolat noir", "400 ml de lait de coco", "1 c. à soupe de sirop d’érable", "1 pincée de sel"],
         steps: ["Fais chauffer le lait de coco à feu doux sans le laisser bouillir.", "Hors du feu, ajoute le chocolat en morceaux et laisse reposer une minute.", "Mélange jusqu’à obtenir une crème lisse, puis ajoute le sirop d’érable et le sel.", "Répartis dans des petits bols. Déguste tiède ou laisse refroidir pour une texture plus ferme."]
       },
       {
-        id: "pommes-cannelle",
-        title: "Pommes poêlées à la cannelle",
-        emoji: "🍎",
-        description: "Des pommes chaudes et fondantes, délicieuses seules ou avec un yaourt végétal.",
-        time: "10 min",
+        id: "pommes-cannelle", title: "Pommes poêlées à la cannelle", emoji: "🍎",
+        description: "Des pommes chaudes et fondantes, délicieuses seules ou avec un yaourt végétal.", time: "10 min",
         tags: ["vegan", "express", "gourmand"],
         ingredients: ["2 pommes", "1 c. à café de cannelle", "1 c. à soupe de sirop d’érable", "1 petite noix de margarine végétale", "Une poignée de noisettes (facultatif)"],
         steps: ["Lave les pommes et coupe-les en quartiers fins.", "Fais fondre la margarine dans une poêle à feu moyen.", "Ajoute les pommes et la cannelle, puis fais cuire 6 à 8 minutes en remuant de temps en temps.", "Verse le sirop d’érable et ajoute les noisettes avant de servir."]
       },
       {
-        id: "gratin-courge",
-        title: "Gratin de courge fondant",
-        emoji: "🥘",
-        description: "Un plat réconfortant à partager, avec une croûte dorée et un cœur tout doux.",
-        time: "10 min de préparation",
+        id: "gratin-courge", title: "Gratin de courge fondant", emoji: "🥘",
+        description: "Un plat réconfortant à partager, avec une croûte dorée et un cœur tout doux.", time: "10 min de préparation",
         tags: ["gourmand"],
         ingredients: ["500 g de courge cuite", "150 ml de crème", "50 g de fromage râpé", "1 pincée de noix de muscade", "Sel et poivre"],
         steps: ["Préchauffe le four à 200 °C.", "Dépose la courge cuite dans un plat à gratin.", "Mélange la crème avec la muscade, le sel et le poivre, puis verse sur la courge.", "Ajoute le fromage râpé et enfourne 20 minutes, jusqu’à ce que le dessus soit doré."]
       },
       {
-        id: "soupe-carotte",
-        title: "Soupe carotte-coco minute",
-        emoji: "🥕",
-        description: "Une soupe douce et parfumée, prête très vite avec des carottes déjà cuites.",
-        time: "10 min",
+        id: "soupe-carotte", title: "Soupe carotte-coco minute", emoji: "🥕",
+        description: "Une soupe douce et parfumée, prête très vite avec des carottes déjà cuites.", time: "10 min",
         tags: ["vegan", "express"],
         ingredients: ["300 g de carottes déjà cuites", "200 ml de lait de coco", "150 ml de bouillon de légumes", "Un peu de curry", "Sel et poivre"],
         steps: ["Mets les carottes, le lait de coco et le bouillon dans une casserole.", "Ajoute une pincée de curry, puis réchauffe 5 minutes à feu moyen.", "Mixe jusqu’à obtenir une soupe lisse. Ajoute un peu de bouillon si elle est trop épaisse.", "Goûte, ajuste le sel et le poivre, puis sers bien chaud."]
