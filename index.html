@@ -15,7 +15,7 @@
     }
 
     * { box-sizing: border-box; }
-
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: Inter, Arial, sans-serif;
@@ -43,6 +43,7 @@
 
     nav { display: flex; gap: 1.5rem; }
     nav a { color: var(--brown); text-decoration: none; }
+    nav a:hover { color: var(--orange); }
 
     .hero {
       min-height: calc(100vh - 72px);
@@ -79,12 +80,17 @@
       display: inline-block;
       margin-top: 1.2rem;
       padding: 0.95rem 1.35rem;
+      border: 0;
       border-radius: 999px;
       background: var(--orange);
       color: white;
+      font: inherit;
       font-weight: 700;
       text-decoration: none;
+      cursor: pointer;
     }
+
+    .button:hover { background: #bd542b; }
 
     .hero-art {
       position: relative;
@@ -127,16 +133,133 @@
       font-size: 1.1rem;
     }
 
+    .recipes-section {
+      padding: 5rem 5vw 6rem;
+      background: var(--white);
+      scroll-margin-top: 1rem;
+    }
+
+    .section-heading { max-width: 720px; margin: 0 auto 2rem; text-align: center; }
+    .section-heading h2, .about h2 {
+      margin: 0.5rem 0;
+      font-family: Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+    }
+    .section-heading p { line-height: 1.65; }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin: 2rem 0;
+    }
+
+    .tab {
+      padding: 0.7rem 1.1rem;
+      border: 1px solid rgba(61, 43, 36, 0.2);
+      border-radius: 999px;
+      color: var(--brown);
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .tab[aria-selected="true"], .tab:hover {
+      border-color: var(--brown);
+      color: var(--white);
+      background: var(--brown);
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .recipe-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 250px;
+      padding: 1.5rem;
+      border: 1px solid rgba(61, 43, 36, 0.1);
+      border-radius: 20px;
+      background: var(--cream);
+    }
+
+    .recipe-emoji { font-size: 2.4rem; }
+    .recipe-card h3 { margin: 0.75rem 0 0.4rem; font-family: Georgia, serif; font-size: 1.5rem; }
+    .recipe-card p { margin: 0; line-height: 1.55; }
+    .recipe-meta { margin-top: auto; padding-top: 1rem; color: #66544a; font-size: 0.92rem; }
+
+    .recipe-card button {
+      align-self: flex-start;
+      margin-top: 1rem;
+      padding: 0;
+      border: 0;
+      color: var(--orange);
+      background: none;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .recipe-card button:hover { text-decoration: underline; }
+
+    .recipe-detail {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      padding: clamp(1.3rem, 4vw, 2.5rem);
+      border-radius: 24px;
+      background: var(--cream);
+      box-shadow: 0 16px 45px rgba(61, 43, 36, 0.08);
+    }
+
+    .recipe-detail[hidden] { display: none; }
+    .detail-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .recipe-detail h3 { margin: 0.4rem 0 0.6rem; font: 700 clamp(1.8rem, 4vw, 2.6rem) Georgia, serif; }
+    .close-detail {
+      flex: 0 0 auto;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid rgba(61, 43, 36, 0.25);
+      border-radius: 999px;
+      color: var(--brown);
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .detail-columns { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2rem; margin-top: 1.5rem; }
+    .detail-columns h4 { margin: 0 0 0.7rem; font-family: Georgia, serif; font-size: 1.25rem; }
+    .detail-columns li { margin-bottom: 0.65rem; line-height: 1.5; }
+    .detail-columns ul, .detail-columns ol { padding-left: 1.3rem; }
+
+    .about { padding: 4rem 5vw; text-align: center; scroll-margin-top: 1rem; }
+    .about p { max-width: 650px; margin: 0 auto; line-height: 1.7; }
+    footer { padding: 1.5rem 5vw; text-align: center; color: #66544a; }
+
     @media (max-width: 800px) {
-      nav { display: none; }
-      .hero { grid-template-columns: 1fr; padding-top: 3rem; }
+      header { min-height: 64px; }
+      nav { gap: 0.8rem; font-size: 0.92rem; }
+      .hero { min-height: auto; grid-template-columns: 1fr; padding: 3rem 6vw; }
       .hero-art { min-height: 420px; }
+      .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      header { padding: 0 5vw; }
+      .logo { font-size: 1.5rem; }
+      nav { gap: 0.65rem; font-size: 0.82rem; }
+      .hero-art { min-height: 330px; }
+      .recipes-section { padding: 3.5rem 5vw; }
+      .recipe-grid, .detail-columns { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header>
-    <a class="logo" href="#" aria-label="Cream, accueil">Cream.</a>
+    <a class="logo" href="#accueil" aria-label="Cream, accueil">Cream.</a>
     <nav aria-label="Navigation principale">
       <a href="#recettes">Recettes</a>
       <a href="#apropos">À propos</a>
@@ -144,7 +267,7 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="titre-principal">
+    <section class="hero" id="accueil" aria-labelledby="titre-principal">
       <div>
         <span class="eyebrow">La saison qui réchauffe</span>
         <h1 id="titre-principal">L’automne, dans l’assiette.</h1>
@@ -156,6 +279,164 @@
         <div class="tag">10 minutes<br>0 culpabilité</div>
       </div>
     </section>
+
+    <section class="recipes-section" id="recettes" aria-labelledby="titre-recettes">
+      <div class="section-heading">
+        <span class="eyebrow">À cuisiner aujourd’hui</span>
+        <h2 id="titre-recettes">Nos recettes d’automne</h2>
+        <p>Choisis un onglet pour trouver ton envie du moment, puis appuie sur une recette pour découvrir les ingrédients et toutes les étapes.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Filtrer les recettes">
+        <button class="tab" type="button" role="tab" aria-selected="true" data-filter="toutes">Toutes</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-filter="vegan">Vegan</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-filter="express">Prêtes en 10 min</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-filter="gourmand">Gourmandes</button>
+      </div>
+
+      <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
+      <section class="recipe-detail" id="recipe-detail" aria-live="polite" aria-labelledby="detail-title" hidden>
+        <div class="detail-top">
+          <div>
+            <span class="eyebrow" id="detail-meta"></span>
+            <h3 id="detail-title"></h3>
+            <p id="detail-description"></p>
+          </div>
+          <button class="close-detail" type="button" id="close-detail" aria-label="Fermer la recette">Fermer ✕</button>
+        </div>
+        <div class="detail-columns">
+          <div>
+            <h4>Ingrédients</h4>
+            <ul id="detail-ingredients"></ul>
+          </div>
+          <div>
+            <h4>Étapes</h4>
+            <ol id="detail-steps"></ol>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="about" id="apropos">
+      <span class="eyebrow">Bienvenue chez Cream</span>
+      <h2>Bon, simple et de saison.</h2>
+      <p>Des idées réconfortantes à cuisiner avec les beaux produits de l’automne. Choisis une recette, suis les étapes et régale-toi !</p>
+    </section>
   </main>
+
+  <footer>Fait avec gourmandise 🍂</footer>
+
+  <script>
+    const recipes = [
+      {
+        id: "toast-potimarron",
+        title: "Tartines de potimarron rôti",
+        emoji: "🍞",
+        description: "Du potimarron fondant, du pain croustillant et une touche de crème végétale.",
+        time: "10 min",
+        tags: ["vegan", "express", "gourmand"],
+        ingredients: ["2 tranches de pain de campagne", "200 g de potimarron déjà cuit", "2 c. à soupe de yaourt végétal", "1 c. à café d’huile d’olive", "Quelques graines et du sel"],
+        steps: ["Fais griller les tranches de pain jusqu’à ce qu’elles soient dorées.", "Écrase le potimarron cuit à la fourchette avec l’huile d’olive et une pincée de sel.", "Étale le yaourt végétal sur les tartines, puis ajoute le potimarron.", "Parsème de graines et sers sans attendre."]
+      },
+      {
+        id: "salade-lentilles",
+        title: "Salade tiède de lentilles",
+        emoji: "🥗",
+        description: "Une assiette nourrissante avec des lentilles, de la pomme et une vinaigrette moutardée.",
+        time: "10 min",
+        tags: ["vegan", "express"],
+        ingredients: ["250 g de lentilles déjà cuites", "1 pomme", "Une poignée de noix", "1 c. à soupe de moutarde", "2 c. à soupe d’huile d’olive", "1 c. à soupe de vinaigre"],
+        steps: ["Rince et égoutte les lentilles, puis réchauffe-les doucement dans une casserole.", "Coupe la pomme en petits dés et concasse les noix.", "Mélange la moutarde, l’huile et le vinaigre pour préparer la vinaigrette.", "Verse les lentilles tièdes dans un saladier, ajoute la pomme et les noix, puis assaisonne."]
+      },
+      {
+        id: "creme-choco",
+        title: "Crème chocolat express",
+        emoji: "🍫",
+        description: "Une petite crème dessert intense et veloutée, parfaite pour finir sur une note douce.",
+        time: "10 min",
+        tags: ["vegan", "express", "gourmand"],
+        ingredients: ["200 g de chocolat noir", "400 ml de lait de coco", "1 c. à soupe de sirop d’érable", "1 pincée de sel"],
+        steps: ["Fais chauffer le lait de coco à feu doux sans le laisser bouillir.", "Hors du feu, ajoute le chocolat en morceaux et laisse reposer une minute.", "Mélange jusqu’à obtenir une crème lisse, puis ajoute le sirop d’érable et le sel.", "Répartis dans des petits bols. Déguste tiède ou laisse refroidir pour une texture plus ferme."]
+      },
+      {
+        id: "pommes-cannelle",
+        title: "Pommes poêlées à la cannelle",
+        emoji: "🍎",
+        description: "Des pommes chaudes et fondantes, délicieuses seules ou avec un yaourt végétal.",
+        time: "10 min",
+        tags: ["vegan", "express", "gourmand"],
+        ingredients: ["2 pommes", "1 c. à café de cannelle", "1 c. à soupe de sirop d’érable", "1 petite noix de margarine végétale", "Une poignée de noisettes (facultatif)"],
+        steps: ["Lave les pommes et coupe-les en quartiers fins.", "Fais fondre la margarine dans une poêle à feu moyen.", "Ajoute les pommes et la cannelle, puis fais cuire 6 à 8 minutes en remuant de temps en temps.", "Verse le sirop d’érable et ajoute les noisettes avant de servir."]
+      },
+      {
+        id: "gratin-courge",
+        title: "Gratin de courge fondant",
+        emoji: "🥘",
+        description: "Un plat réconfortant à partager, avec une croûte dorée et un cœur tout doux.",
+        time: "10 min de préparation",
+        tags: ["gourmand"],
+        ingredients: ["500 g de courge cuite", "150 ml de crème", "50 g de fromage râpé", "1 pincée de noix de muscade", "Sel et poivre"],
+        steps: ["Préchauffe le four à 200 °C.", "Dépose la courge cuite dans un plat à gratin.", "Mélange la crème avec la muscade, le sel et le poivre, puis verse sur la courge.", "Ajoute le fromage râpé et enfourne 20 minutes, jusqu’à ce que le dessus soit doré."]
+      },
+      {
+        id: "soupe-carotte",
+        title: "Soupe carotte-coco minute",
+        emoji: "🥕",
+        description: "Une soupe douce et parfumée, prête très vite avec des carottes déjà cuites.",
+        time: "10 min",
+        tags: ["vegan", "express"],
+        ingredients: ["300 g de carottes déjà cuites", "200 ml de lait de coco", "150 ml de bouillon de légumes", "Un peu de curry", "Sel et poivre"],
+        steps: ["Mets les carottes, le lait de coco et le bouillon dans une casserole.", "Ajoute une pincée de curry, puis réchauffe 5 minutes à feu moyen.", "Mixe jusqu’à obtenir une soupe lisse. Ajoute un peu de bouillon si elle est trop épaisse.", "Goûte, ajuste le sel et le poivre, puis sers bien chaud."]
+      }
+    ];
+
+    const grid = document.getElementById("recipe-grid");
+    const tabs = document.querySelectorAll(".tab");
+    const detail = document.getElementById("recipe-detail");
+
+    function renderRecipes(filter = "toutes") {
+      const visibleRecipes = recipes.filter(recipe => filter === "toutes" || recipe.tags.includes(filter));
+      grid.innerHTML = visibleRecipes.map(recipe => `
+        <article class="recipe-card">
+          <span class="recipe-emoji" aria-hidden="true">${recipe.emoji}</span>
+          <h3>${recipe.title}</h3>
+          <p>${recipe.description}</p>
+          <div class="recipe-meta">⏱ ${recipe.time}${recipe.tags.includes("vegan") ? " · 🌱 Vegan" : ""}</div>
+          <button type="button" data-recipe="${recipe.id}" aria-label="Voir la recette : ${recipe.title}">Voir la recette →</button>
+        </article>
+      `).join("");
+    }
+
+    function showRecipe(id) {
+      const recipe = recipes.find(item => item.id === id);
+      if (!recipe) return;
+      document.getElementById("detail-title").textContent = recipe.title;
+      document.getElementById("detail-meta").textContent = `⏱ ${recipe.time}${recipe.tags.includes("vegan") ? " · 🌱 Vegan" : ""}`;
+      document.getElementById("detail-description").textContent = recipe.description;
+      document.getElementById("detail-ingredients").innerHTML = recipe.ingredients.map(item => `<li>${item}</li>`).join("");
+      document.getElementById("detail-steps").innerHTML = recipe.steps.map(step => `<li>${step}</li>`).join("");
+      detail.hidden = false;
+      detail.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(item => item.setAttribute("aria-selected", String(item === tab)));
+        detail.hidden = true;
+        renderRecipes(tab.dataset.filter);
+      });
+    });
+
+    grid.addEventListener("click", event => {
+      const button = event.target.closest("button[data-recipe]");
+      if (button) showRecipe(button.dataset.recipe);
+    });
+
+    document.getElementById("close-detail").addEventListener("click", () => {
+      detail.hidden = true;
+    });
+
+    renderRecipes();
+  </script>
 </body>
 </html>
