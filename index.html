@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Recettes d’automne healthy, vegan, gourmandes et prêtes en 10 minutes.">
+  <title>Cream — Recettes d’automne</title>
+  <style>
+    :root {
+      --cream: #f7f1e7;
+      --orange: #dc6b3b;
+      --brown: #3d2b24;
+      --sage: #72866a;
+      --white: #fffdf8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--brown);
+      background: var(--cream);
+    }
+
+    header {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      background: rgba(247, 241, 231, 0.94);
+      border-bottom: 1px solid rgba(61, 43, 36, 0.08);
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--brown);
+    }
+
+    nav { display: flex; gap: 1.5rem; }
+    nav a { color: var(--brown); text-decoration: none; }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 4vw;
+      padding: 7vw 5vw;
+    }
+
+    .eyebrow {
+      color: var(--orange);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0.6rem 0 1.2rem;
+      font-family: Georgia, serif;
+      font-size: clamp(3.3rem, 7vw, 7rem);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+    }
+
+    .hero p {
+      max-width: 560px;
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      line-height: 1.7;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 1.2rem;
+      padding: 0.95rem 1.35rem;
+      border-radius: 999px;
+      background: var(--orange);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 580px;
+      border-radius: 48% 48% 12% 12%;
+      background:
+        radial-gradient(circle at 35% 35%, #f1c568 0 12%, transparent 13%),
+        radial-gradient(circle at 65% 42%, #a66343 0 17%, transparent 18%),
+        radial-gradient(circle at 47% 72%, #e8a35c 0 26%, transparent 27%),
+        var(--sage);
+      box-shadow: 0 30px 70px rgba(61, 43, 36, 0.16);
+      overflow: hidden;
+    }
+
+    .hero-art::before,
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 220px;
+      border-radius: 100% 0 100% 0;
+      background: rgba(247, 241, 231, 0.72);
+      transform: rotate(-24deg);
+    }
+
+    .hero-art::before { left: 8%; bottom: -35px; }
+    .hero-art::after { right: 4%; top: 30px; transform: rotate(42deg); }
+
+    .tag {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      z-index: 2;
+      max-width: 190px;
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: 0 12px 30px rgba(61, 43, 36, 0.14);
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 800px) {
+      nav { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 3rem; }
+      .hero-art { min-height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="#" aria-label="Cream, accueil">Cream.</a>
+    <nav aria-label="Navigation principale">
+      <a href="#recettes">Recettes</a>
+      <a href="#apropos">À propos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titre-principal">
+      <div>
+        <span class="eyebrow">La saison qui réchauffe</span>
+        <h1 id="titre-principal">L’automne, dans l’assiette.</h1>
+        <p>Des recettes simples, healthy et végétales pour se faire plaisir sans y passer sa soirée. Gourmandes, généreuses… et prêtes en dix minutes.</p>
+        <a class="button" href="#recettes">Découvrir les recettes →</a>
+      </div>
+
+      <div class="hero-art" role="img" aria-label="Illustration de légumes d’automne">
+        <div class="tag">10 minutes<br>0 culpabilité</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
