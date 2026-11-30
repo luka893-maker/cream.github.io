@@ -8,336 +8,84 @@
   <style>
     :root {
       --wood: #24140f;
-      --wood-light: #3d271d;
       --cream: #f5edda;
       --paper: #fffaf0;
       --red: #8d3428;
       --gold: #c49a5a;
-      --sage: #526052;
       --ink: #30241d;
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
       color: var(--ink);
-      background:
-        linear-gradient(rgba(30, 17, 12, 0.84), rgba(30, 17, 12, 0.84)),
-        repeating-linear-gradient(90deg, #372319 0 38px, #2a1912 38px 42px, #463025 42px 80px);
+      background: linear-gradient(rgba(30,17,12,.84),rgba(30,17,12,.84)), repeating-linear-gradient(90deg,#372319 0 38px,#2a1912 38px 42px,#463025 42px 80px);
       background-attachment: fixed;
     }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      opacity: 0.18;
-      background-image:
-        radial-gradient(circle at 20% 30%, rgba(255, 215, 150, 0.35) 0 1px, transparent 2px),
-        radial-gradient(circle at 70% 60%, rgba(255, 215, 150, 0.25) 0 1px, transparent 2px);
-      background-size: 11px 11px, 17px 17px;
-      pointer-events: none;
-    }
-
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 5vw;
-      color: var(--cream);
-      background: rgba(36, 20, 15, 0.96);
-      border-bottom: 1px solid rgba(196, 154, 90, 0.48);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+      position: sticky; top: 0; z-index: 20; min-height: 78px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; color: var(--cream); background: rgba(36,20,15,.96);
+      border-bottom: 1px solid rgba(196,154,90,.48); box-shadow: 0 8px 25px #0003;
     }
-
-    .logo {
-      font-size: 2rem;
-      font-weight: 700;
-      text-decoration: none;
-      color: var(--cream);
-      letter-spacing: 0.03em;
-    }
-
+    .logo { font-size: 2rem; font-weight: 700; text-decoration: none; color: var(--cream); letter-spacing: .03em; }
     nav { display: flex; gap: 1.6rem; }
-    nav a {
-      color: var(--cream);
-      text-decoration: none;
-      font-style: italic;
-    }
+    nav a { color: var(--cream); text-decoration: none; font-style: italic; }
     nav a:hover { color: var(--gold); }
-
     .hero {
-      min-height: calc(100vh - 78px);
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-      gap: 4vw;
-      padding: 6vw 5vw;
-      color: var(--cream);
+      min-height: calc(100vh - 78px); display: grid; grid-template-columns: 1.05fr .95fr;
+      align-items: center; gap: 4vw; padding: 6vw 5vw; color: var(--cream);
     }
-
-    .eyebrow {
-      display: inline-block;
-      color: var(--gold);
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-family: Arial, sans-serif;
-      font-size: 0.78rem;
-    }
-
-    h1 {
-      max-width: 760px;
-      margin: 0.7rem 0 1.2rem;
-      font-size: clamp(3.4rem, 7vw, 7.2rem);
-      line-height: 0.93;
-      letter-spacing: -0.045em;
-      text-wrap: balance;
-    }
-
-    .hero p {
-      max-width: 560px;
-      font-size: clamp(1.05rem, 1.5vw, 1.28rem);
-      line-height: 1.72;
-      color: #eadbc2;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 1.2rem;
-      padding: 0.95rem 1.5rem;
-      border: 1px solid var(--gold);
-      border-radius: 2px;
-      background: var(--red);
-      color: white;
-      font-family: Arial, sans-serif;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-    }
-
+    .eyebrow { display: inline-block; color: var(--gold); font: 700 .78rem Arial,sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: .7rem 0 1.2rem; font-size: clamp(3.4rem,7vw,7.2rem); line-height: .93; letter-spacing: -.045em; }
+    .hero p { max-width: 560px; font-size: clamp(1.05rem,1.5vw,1.28rem); line-height: 1.72; color: #eadbc2; }
+    .button { display: inline-block; margin-top: 1.2rem; padding: .95rem 1.5rem; border: 1px solid var(--gold); border-radius: 2px; background: var(--red); color: white; font: 700 1rem Arial,sans-serif; text-decoration: none; box-shadow: 0 10px 24px #0004; }
     .button:hover { background: #a73e2e; }
-
     .hero-art {
-      position: relative;
-      min-height: 580px;
-      border: 12px solid #3a251b;
-      border-radius: 2px;
-      background:
-        linear-gradient(rgba(45, 28, 20, 0.08), rgba(45, 28, 20, 0.28)),
-        radial-gradient(ellipse at 50% 64%, #bc7552 0 10%, transparent 10.5%),
-        radial-gradient(ellipse at 50% 55%, #d5b58d 0 23%, transparent 23.5%),
-        linear-gradient(135deg, #738065 0 46%, #8a6748 46% 52%, #4d5d48 52%);
-      box-shadow:
-        0 24px 55px rgba(0, 0, 0, 0.38),
-        inset 0 0 0 2px rgba(196, 154, 90, 0.25);
-      overflow: hidden;
+      position: relative; min-height: 580px; border: 12px solid #3a251b; border-radius: 2px;
+      background: linear-gradient(#2d1c1414,#2d1c1447), radial-gradient(ellipse at 50% 64%,#bc7552 0 10%,transparent 10.5%), radial-gradient(ellipse at 50% 55%,#d5b58d 0 23%,transparent 23.5%), linear-gradient(135deg,#738065 0 46%,#8a6748 46% 52%,#4d5d48 52%);
+      box-shadow: 0 24px 55px #0006,inset 0 0 0 2px #c49a5a40; overflow: hidden;
     }
-
-    .hero-art::before {
-      content: "";
-      position: absolute;
-      width: 58%;
-      height: 58%;
-      left: 21%;
-      bottom: 8%;
-      border: 18px solid #d8c6a5;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 50% 50%, #d8aa72 0 5%, #7d3e2b 5.5% 8%, transparent 8.5%),
-        radial-gradient(circle at 50% 50%, #dcae71 0 38%, #b96e43 38.5% 46%, #f1dfba 46.5% 49%, #9b5a3e 49.5% 53%, #efe1c5 53.5%);
-      box-shadow: 0 18px 25px rgba(31, 18, 12, 0.32);
-    }
-
-    .hero-art::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, transparent 49.7%, rgba(245, 237, 218, 0.1) 50%, transparent 50.3%),
-        linear-gradient(rgba(245, 237, 218, 0.06) 49.7%, rgba(245, 237, 218, 0.12) 50%, rgba(245, 237, 218, 0.06) 50.3%);
-      pointer-events: none;
-    }
-
-    .tag {
-      position: absolute;
-      right: 24px;
-      bottom: 24px;
-      z-index: 3;
-      max-width: 190px;
-      padding: 1rem 1.2rem;
-      border: 1px solid var(--gold);
-      border-radius: 2px;
-      background: var(--paper);
-      color: var(--ink);
-      box-shadow: 0 12px 30px rgba(61, 43, 36, 0.22);
-      font-size: 1.05rem;
-      text-align: center;
-    }
-
-    .recipes-section {
-      margin: 0 3vw;
-      padding: 5rem 5vw 6rem;
-      background:
-        linear-gradient(rgba(255, 250, 240, 0.96), rgba(255, 250, 240, 0.96)),
-        repeating-linear-gradient(45deg, #e1cda9 0 2px, transparent 2px 8px);
-      border-top: 5px solid var(--red);
-      border-bottom: 5px solid var(--red);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-      scroll-margin-top: 78px;
-    }
-
-    .section-heading { max-width: 720px; margin: 0 auto 2rem; text-align: center; }
-    .section-heading h2, .about h2 {
-      margin: 0.5rem 0;
-      font-size: clamp(2.4rem, 5vw, 4rem);
-    }
-    .section-heading p { line-height: 1.65; }
-
-    .tabs {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin: 2rem 0;
-    }
-
-    .tab {
-      padding: 0.7rem 1.1rem;
-      border: 1px solid #9b8062;
-      border-radius: 2px;
-      color: var(--ink);
-      background: var(--paper);
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .tab[aria-selected="true"], .tab:hover {
-      border-color: var(--red);
-      color: white;
-      background: var(--red);
-    }
-
-    .recipe-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.2rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .recipe-card {
-      display: flex;
-      flex-direction: column;
-      min-height: 250px;
-      padding: 1.5rem;
-      border: 1px solid #d6c29f;
-      border-radius: 2px;
-      background:
-        linear-gradient(rgba(245, 237, 218, 0.92), rgba(245, 237, 218, 0.92)),
-        repeating-linear-gradient(0deg, #fff 0 3px, #f2ead8 3px 4px);
-      box-shadow: 0 9px 22px rgba(70, 48, 32, 0.08);
-    }
-
-    .recipe-emoji { font-size: 2.4rem; }
-    .recipe-card h3 { margin: 0.75rem 0 0.4rem; font-size: 1.5rem; }
-    .recipe-card p { margin: 0; line-height: 1.55; }
-    .recipe-meta { margin-top: auto; padding-top: 1rem; color: #705d4d; font-size: 0.92rem; }
-
-    .recipe-card button {
-      align-self: flex-start;
-      margin-top: 1rem;
-      padding: 0;
-      border: 0;
-      color: var(--red);
-      background: none;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .recipe-card button:hover { text-decoration: underline; }
-
-    .recipe-detail {
-      max-width: 900px;
-      margin: 2rem auto 0;
-      padding: clamp(1.3rem, 4vw, 2.5rem);
-      border: 1px solid #c3a875;
-      border-radius: 2px;
-      background: var(--paper);
-      box-shadow: 0 16px 45px rgba(61, 43, 36, 0.12);
-    }
-
-    .recipe-detail[hidden] { display: none; }
-    .detail-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
-    .recipe-detail h3 { margin: 0.4rem 0 0.6rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
-    .close-detail {
-      flex: 0 0 auto;
-      padding: 0.55rem 0.8rem;
-      border: 1px solid #b79b70;
-      border-radius: 2px;
-      color: var(--ink);
-      background: var(--paper);
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .detail-columns { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2rem; margin-top: 1.5rem; }
-    .detail-columns h4 { margin: 0 0 0.7rem; font-size: 1.25rem; }
-    .detail-columns li { margin-bottom: 0.65rem; line-height: 1.5; }
-    .detail-columns ul, .detail-columns ol { padding-left: 1.3rem; }
-
-    .about {
-      margin: 0 3vw;
-      padding: 4rem 5vw;
-      color: var(--cream);
-      text-align: center;
-      background: rgba(36, 20, 15, 0.94);
-      border-top: 1px solid rgba(196, 154, 90, 0.4);
-      scroll-margin-top: 78px;
-    }
-    .about p { max-width: 650px; margin: 0 auto; line-height: 1.7; color: #dfd0b5; }
-    footer {
-      padding: 1.5rem 5vw;
-      text-align: center;
-      color: var(--gold);
-      font-style: italic;
-    }
-
-    @media (max-width: 800px) {
-      header { min-height: 64px; }
-      nav { gap: 0.8rem; font-size: 0.92rem; }
-      .hero { min-height: auto; grid-template-columns: 1fr; padding: 3rem 6vw; }
-      .hero-art { min-height: 420px; }
-      .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .recipes-section, .about { margin-inline: 0; }
-    }
-
-    @media (max-width: 560px) {
-      header { padding: 0 5vw; }
-      .logo { font-size: 1.5rem; }
-      nav { gap: 0.65rem; font-size: 0.82rem; }
-      .hero-art { min-height: 330px; border-width: 7px; }
-      .recipes-section { padding: 3.5rem 5vw; }
-      .recipe-grid, .detail-columns { grid-template-columns: 1fr; }
-    }
+    .hero-art::before { content:""; position:absolute; width:58%; height:58%; left:21%; bottom:8%; border:18px solid #d8c6a5; border-radius:50%; background: radial-gradient(circle at 50% 50%,#d8aa72 0 5%,#7d3e2b 5.5% 8%,transparent 8.5%),radial-gradient(circle at 50% 50%,#dcae71 0 38%,#b96e43 38.5% 46%,#f1dfba 46.5% 49%,#9b5a3e 49.5% 53%,#efe1c5 53.5%); box-shadow:0 18px 25px #1f120c52; }
+    .hero-art::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 49.7%,#f5edda1a 50%,transparent 50.3%),linear-gradient(#f5edda0f 49.7%,#f5edda1f 50%,#f5edda0f 50.3%); pointer-events:none; }
+    .tag { position:absolute; right:24px; bottom:24px; z-index:3; max-width:190px; padding:1rem 1.2rem; border:1px solid var(--gold); background:var(--paper); color:var(--ink); box-shadow:0 12px 30px #3d2b2438; font-size:1.05rem; text-align:center; }
+    .recipes-section { margin:0 3vw; padding:5rem 5vw 6rem; background:linear-gradient(#fffaf0f5,#fffaf0f5),repeating-linear-gradient(45deg,#e1cda9 0 2px,transparent 2px 8px); border-block:5px solid var(--red); box-shadow:0 24px 60px #0005; scroll-margin-top:78px; }
+    .section-heading { max-width:720px; margin:0 auto 2rem; text-align:center; }
+    .section-heading h2,.about h2 { margin:.5rem 0; font-size:clamp(2.4rem,5vw,4rem); }
+    .section-heading p { line-height:1.65; }
+    .tabs { display:flex; justify-content:center; flex-wrap:wrap; gap:.7rem; margin:2rem 0; }
+    .tab { padding:.7rem 1.1rem; border:1px solid #9b8062; border-radius:2px; color:var(--ink); background:var(--paper); font:inherit; cursor:pointer; }
+    .tab[aria-selected="true"],.tab:hover { border-color:var(--red); color:white; background:var(--red); }
+    .recipe-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; max-width:1100px; margin:0 auto; }
+    .recipe-card { display:flex; flex-direction:column; min-height:250px; padding:1.5rem; border:1px solid #d6c29f; background:linear-gradient(#f5eddaeB,#f5eddaeB),repeating-linear-gradient(0deg,#fff 0 3px,#f2ead8 3px 4px); box-shadow:0 9px 22px #46302014; }
+    .recipe-emoji { font-size:2.4rem; }
+    .recipe-card h3 { margin:.75rem 0 .4rem; font-size:1.5rem; }
+    .recipe-card p { margin:0; line-height:1.55; }
+    .recipe-meta { margin-top:auto; padding-top:1rem; color:#705d4d; font-size:.92rem; }
+    .recipe-card button { align-self:flex-start; margin-top:1rem; padding:0; border:0; color:var(--red); background:none; font:700 1rem Georgia,serif; cursor:pointer; }
+    .recipe-card button:hover { text-decoration:underline; }
+    .recipe-detail { max-width:900px; margin:2rem auto 0; padding:clamp(1.3rem,4vw,2.5rem); border:1px solid #c3a875; background:var(--paper); box-shadow:0 16px 45px #3d2b241f; }
+    .recipe-detail[hidden] { display:none; }
+    .detail-top { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; }
+    .recipe-detail h3 { margin:.4rem 0 .6rem; font-size:clamp(1.8rem,4vw,2.6rem); }
+    .close-detail { flex:0 0 auto; padding:.55rem .8rem; border:1px solid #b79b70; color:var(--ink); background:var(--paper); font:inherit; cursor:pointer; }
+    .detail-columns { display:grid; grid-template-columns:.8fr 1.2fr; gap:2rem; margin-top:1.5rem; }
+    .detail-columns h4 { margin:0 0 .7rem; font-size:1.25rem; }
+    .detail-columns li { margin-bottom:.65rem; line-height:1.5; }
+    .detail-columns ul,.detail-columns ol { padding-left:1.3rem; }
+    .about { margin:0 3vw; padding:4rem 5vw; color:var(--cream); text-align:center; background:rgba(36,20,15,.94); border-top:1px solid #c49a5a66; scroll-margin-top:78px; }
+    .about p { max-width:650px; margin:0 auto; line-height:1.7; color:#dfd0b5; }
+    footer { padding:1.5rem 5vw; color:var(--gold); text-align:center; font-style:italic; }
+    @media(max-width:800px) { header{min-height:64px} nav{gap:.8rem;font-size:.92rem} .hero{min-height:auto;grid-template-columns:1fr;padding:3rem 6vw} .hero-art{min-height:420px} .recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .recipes-section,.about{margin-inline:0} }
+    @media(max-width:560px) { header{padding:0 5vw} .logo{font-size:1.5rem} nav{gap:.65rem;font-size:.82rem} .hero-art{min-height:330px;border-width:7px} .recipes-section{padding:3.5rem 5vw} .recipe-grid,.detail-columns{grid-template-columns:1fr} }
   </style>
 </head>
 <body>
   <header>
     <a class="logo" href="#accueil" aria-label="Cream, accueil">Cream.</a>
-    <nav aria-label="Navigation principale">
-      <a href="#recettes">Recettes</a>
-      <a href="#apropos">À propos</a>
-    </nav>
+    <nav aria-label="Navigation principale"><a href="#recettes">Recettes</a><a href="#apropos">À propos</a></nav>
   </header>
-
   <main>
     <section class="hero" id="accueil" aria-labelledby="titre-principal">
       <div>
@@ -346,58 +94,29 @@
         <p>Des recettes simples, healthy et végétales pour se faire plaisir sans y passer sa soirée. Gourmandes, généreuses… et prêtes en dix minutes.</p>
         <a class="button" href="#recettes">Découvrir les recettes →</a>
       </div>
-
-      <div class="hero-art" role="img" aria-label="Plat d’automne sur une table de restaurant">
-        <div class="tag">10 minutes<br>0 culpabilité</div>
-      </div>
+      <div class="hero-art" role="img" aria-label="Plat d’automne sur une table de restaurant"><div class="tag">10 minutes<br>0 culpabilité</div></div>
     </section>
-
     <section class="recipes-section" id="recettes" aria-labelledby="titre-recettes">
       <div class="section-heading">
         <span class="eyebrow">À cuisiner aujourd’hui</span>
         <h2 id="titre-recettes">Nos recettes d’automne</h2>
         <p>Choisis un onglet pour trouver ton envie du moment, puis appuie sur une recette pour découvrir les ingrédients et toutes les étapes.</p>
       </div>
-
       <div class="tabs" role="tablist" aria-label="Filtrer les recettes">
         <button class="tab" type="button" role="tab" aria-selected="true" data-filter="toutes">Toutes</button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-filter="vegan">Vegan</button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-filter="express">Prêtes en 10 min</button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-filter="gourmand">Gourmandes</button>
       </div>
-
       <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
       <section class="recipe-detail" id="recipe-detail" aria-live="polite" aria-labelledby="detail-title" hidden>
-        <div class="detail-top">
-          <div>
-            <span class="eyebrow" id="detail-meta"></span>
-            <h3 id="detail-title"></h3>
-            <p id="detail-description"></p>
-          </div>
-          <button class="close-detail" type="button" id="close-detail" aria-label="Fermer la recette">Fermer ✕</button>
-        </div>
-        <div class="detail-columns">
-          <div>
-            <h4>Ingrédients</h4>
-            <ul id="detail-ingredients"></ul>
-          </div>
-          <div>
-            <h4>Étapes</h4>
-            <ol id="detail-steps"></ol>
-          </div>
-        </div>
+        <div class="detail-top"><div><span class="eyebrow" id="detail-meta"></span><h3 id="detail-title"></h3><p id="detail-description"></p></div><button class="close-detail" type="button" id="close-detail" aria-label="Fermer la recette">Fermer ✕</button></div>
+        <div class="detail-columns"><div><h4>Ingrédients</h4><ul id="detail-ingredients"></ul></div><div><h4>Étapes</h4><ol id="detail-steps"></ol></div></div>
       </section>
     </section>
-
-    <section class="about" id="apropos">
-      <span class="eyebrow">Bienvenue chez Cream</span>
-      <h2>Bon, simple et de saison.</h2>
-      <p>Des idées réconfortantes à cuisiner avec les beaux produits de l’automne. Choisis une recette, suis les étapes et régale-toi !</p>
-    </section>
+    <section class="about" id="apropos"><span class="eyebrow">Bienvenue chez Cream</span><h2>Bon, simple et de saison.</h2><p>Des idées réconfortantes à cuisiner avec les beaux produits de l’automne. Choisis une recette, suis les étapes et régale-toi !</p></section>
   </main>
-
   <footer>Fait avec gourmandise 🍂</footer>
-
   <script>
     const recipes = [
       {
@@ -420,6 +139,20 @@
         tags: ["vegan", "express", "gourmand"],
         ingredients: ["200 g de chocolat noir", "400 ml de lait de coco", "1 c. à soupe de sirop d’érable", "1 pincée de sel"],
         steps: ["Fais chauffer le lait de coco à feu doux sans le laisser bouillir.", "Hors du feu, ajoute le chocolat en morceaux et laisse reposer une minute.", "Mélange jusqu’à obtenir une crème lisse, puis ajoute le sirop d’érable et le sel.", "Répartis dans des petits bols. Déguste tiède ou laisse refroidir pour une texture plus ferme."]
+      },
+      {
+        id: "cookies-choco-courge", title: "Cookies chocolat & courge", emoji: "🍪",
+        description: "Des cookies moelleux aux pépites de chocolat et à la purée de courge, avec une pointe de cannelle.", time: "30 min",
+        tags: ["gourmand"],
+        ingredients: ["180 g de farine", "100 g de purée de courge cuite", "80 g de beurre mou", "80 g de sucre roux", "100 g de pépites de chocolat noir", "1 c. à café de cannelle", "½ c. à café de levure chimique", "1 pincée de sel"],
+        steps: ["Préchauffe le four à 180 °C et recouvre une plaque de papier cuisson.", "Mélange le beurre mou et le sucre roux, puis incorpore la purée de courge.", "Ajoute la farine, la cannelle, la levure et le sel. Mélange juste assez pour former une pâte.", "Incorpore les pépites de chocolat, puis forme environ 10 boules et dépose-les sur la plaque en les espaçant.", "Aplatis légèrement les boules et fais cuire 12 à 15 minutes. Laisse refroidir quelques minutes avant de déguster."]
+      },
+      {
+        id: "gateau-automne-choco", title: "Gâteau d’automne chocolat-noisette", emoji: "🍰",
+        description: "Un gâteau fondant au chocolat noir, aux noisettes et à la compote de pomme, parfait pour le goûter.", time: "45 min",
+        tags: ["gourmand"],
+        ingredients: ["180 g de chocolat noir", "100 g de beurre", "3 œufs", "100 g de sucre", "100 g de poudre de noisette", "100 g de compote de pomme sans sucre ajouté", "60 g de farine", "1 c. à café de levure chimique", "1 pincée de sel"],
+        steps: ["Préchauffe le four à 180 °C et beurre un moule rond de 20 cm.", "Fais fondre doucement le chocolat avec le beurre, puis laisse tiédir.", "Dans un saladier, fouette les œufs et le sucre. Ajoute la compote et le chocolat fondu.", "Incorpore la poudre de noisette, la farine, la levure et le sel sans trop mélanger.", "Verse dans le moule et enfourne 25 à 30 minutes. Le centre doit rester légèrement fondant.", "Laisse reposer 10 minutes avant de démouler. Sers avec quelques noisettes concassées si tu veux."]
       },
       {
         id: "pommes-cannelle", title: "Pommes poêlées à la cannelle", emoji: "🍎",
